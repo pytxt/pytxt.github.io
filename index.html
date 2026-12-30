@@ -1,52 +1,56 @@
 <!DOCTYPE html>
-<html>
-<head <meta charset = "utf-8">
-    <title> PyTxt's Landing Page</title>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="pytxt — front-end developer in the making, building small tools on the web.">
+  <title>pytxt</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<style>
-    .peeps-tag{
-        background-color:yellow;
-        width:102px;
-        height:45px;
-        transition: background-color 1s,color 1s;
-    }
-    .peeps-tag:hover{
-        background-color:blue;
-        color:white;
-    }
-    .em-tag{
-        color:cyan;
-        border:2px;
-        width:55px;
-        height:45px;
-        border-color:black;
-        transition:background-color 1s, color 1s;
-    }
-    .em-tag{
-        background-color:white;
-        color:green;
-    }
-</style>
 <body>
-    <p> <strong> Hi this is PyTxt's Portfolio!</p></strong>
-    <p> <em> This is an attempt to test my Front End skills.</em></p>
-    <h1 class="peeps-tag"> Hello</h1>
-    <em class="em-tag">Peeps!</em>
-    
-    <p>I am interested in these things as follows.</p>
-    <ul><strong>
-        <li>Front End Development</li>
-        <li>ChatGPT AI</li>
-        <li>Open Source Softwares</li>
-        <li>Telegram Bots</li>
-    </ul></strong>
+  <div class="wrap">
+    <header>
+      <p class="name">pytxt</p>
+      <p class="tagline">Front-end developer in the making, building small tools on the web.</p>
+      <nav aria-label="Links">
+        <a href="https://github.com/pytxt">GitHub</a>
+      </nav>
+    </header>
 
-    <p>
-        Here are the quick links.
-    </p>
-    <ol><strong>
-        <a href="./folio-links-imgs/"><li>My Links</li></a>
-    </ol></strong> 
-    <p> We are enjoying this!</p> <!--there are no h7 or p1, p2 tags.-->
+    <main>
+      <section aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <p>Learning front-end web development through <a href="https://www.theodinproject.com/">The Odin Project</a>, focused on strong fundamentals: HTML, CSS, and JavaScript.</p>
+        <p>Interested in front-end development, AI, open-source software, and bots. Open to collaborating on projects and opportunities.</p>
+      </section>
+
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <ul class="projects">
+          <li>
+            <a href="https://github.com/pytxt/focus-timer">focus-timer</a>
+            <span>A small CLI focus timer built with JavaScript.</span>
+          </li>
+          <li>
+            <a href="https://github.com/pytxt/vimeo-dl">vimeo-dl</a>
+            <span>A small Vimeo download helper.</span>
+          </li>
+          <li>
+            <a href="https://github.com/pytxt/html-css-practice">html-css-practice</a>
+            <span>HTML and CSS practice projects.</span>
+          </li>
+          <li>
+            <a href="https://github.com/pytxt/pytxt.github.io">pytxt.github.io</a>
+            <span>This site — a personal landing page.</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>© <span id="year"></span> pytxt · <a href="https://github.com/pytxt">github.com/pytxt</a></p>
+    </footer>
+  </div>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
