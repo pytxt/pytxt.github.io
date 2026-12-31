@@ -3,52 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="pytxt — front-end developer in the making, building small tools on the web.">
-  <title>pytxt</title>
+  <meta name="description" content="pytxt builds small, useful tools for the web — a focus timer, a download helper, and experiments in plain HTML and CSS.">
+  <title>pytxt — small tools for the web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <p class="name">pytxt</p>
-      <p class="tagline">Front-end developer in the making, building small tools on the web.</p>
-      <nav aria-label="Links">
-        <a href="https://github.com/pytxt">GitHub</a>
-      </nav>
+    <header class="hero">
+      <h1>pytxt<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="lede">I make small tools for the web, and I'm learning to make them well. Plain HTML, CSS, and JavaScript — no build step, nothing to maintain but the thing itself.</p>
+      <p class="hero-links">
+        <a href="https://github.com/pytxt">github.com/pytxt</a>
+      </p>
     </header>
 
     <main>
       <section aria-labelledby="about-heading">
         <h2 id="about-heading">About</h2>
-        <p>Learning front-end web development through <a href="https://www.theodinproject.com/">The Odin Project</a>, focused on strong fundamentals: HTML, CSS, and JavaScript.</p>
-        <p>Interested in front-end development, AI, open-source software, and bots. Open to collaborating on projects and opportunities.</p>
+        <p>I'm learning front-end development through <a href="https://www.theodinproject.com/">The Odin Project</a>, working through the fundamentals properly: semantic HTML, CSS that holds up at any width, and JavaScript I can explain line by line.</p>
+        <p>Most of what I build starts as an itch — a timer I wanted, a download I kept doing by hand — and ends as a small script I keep. If you'd like to build something together, my GitHub is the fastest way to reach me.</p>
       </section>
 
-      <section aria-labelledby="projects-heading">
-        <h2 id="projects-heading">Projects</h2>
-        <ul class="projects">
-          <li>
-            <a href="https://github.com/pytxt/focus-timer">focus-timer</a>
-            <span>A small CLI focus timer built with JavaScript.</span>
-          </li>
-          <li>
-            <a href="https://github.com/pytxt/vimeo-dl">vimeo-dl</a>
-            <span>A small Vimeo download helper.</span>
-          </li>
-          <li>
-            <a href="https://github.com/pytxt/html-css-practice">html-css-practice</a>
-            <span>HTML and CSS practice projects.</span>
-          </li>
-          <li>
-            <a href="https://github.com/pytxt/pytxt.github.io">pytxt.github.io</a>
-            <span>This site — a personal landing page.</span>
-          </li>
-        </ul>
+      <section aria-labelledby="work-heading">
+        <h2 id="work-heading">Work</h2>
+        <p class="section-note">Things I've made, in the order I finished them.</p>
+
+        <article class="work-item">
+          <h3><a href="https://github.com/pytxt/focus-timer">focus-timer</a></h3>
+          <p>A focus timer that runs in the terminal. Built with JavaScript to scratch a real itch: I wanted pomodoros without opening a browser tab.</p>
+          <p class="meta">JavaScript · command line</p>
+        </article>
+
+        <article class="work-item">
+          <h3><a href="https://github.com/pytxt/vimeo-dl">vimeo-dl</a></h3>
+          <p>A small helper for downloading Vimeo videos from the command line.</p>
+          <p class="meta">command line</p>
+        </article>
+
+        <article class="work-item">
+          <h3><a href="https://github.com/pytxt/html-css-practice">html-css-practice</a></h3>
+          <p>Exercises in HTML and CSS from The Odin Project — layouts, forms, and the unglamorous work of making pages behave.</p>
+          <p class="meta">HTML · CSS</p>
+        </article>
+
+        <article class="work-item">
+          <h3><a href="https://github.com/pytxt/pytxt.github.io">pytxt.github.io</a></h3>
+          <p>This page. One HTML file, one stylesheet, no framework.</p>
+          <p class="meta">HTML · CSS</p>
+        </article>
       </section>
     </main>
 
     <footer>
-      <p>© <span id="year"></span> pytxt · <a href="https://github.com/pytxt">github.com/pytxt</a></p>
+      <p>pytxt · <span id="year"></span> · <a href="https://github.com/pytxt">github.com/pytxt</a></p>
     </footer>
   </div>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
