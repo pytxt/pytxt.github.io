@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="pytxt builds small, useful tools for the web — a focus timer, a download helper, and experiments in plain HTML and CSS.">
-  <title>pytxt — small tools for the web</title>
+  <meta name="description" content="pytxt — front-end developer in the making, building small tools for the web.">
+  <title>pytxt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>
-    // Set theme before first paint to avoid a flash of the wrong scheme.
     (function () {
       var saved = null;
       try { saved = localStorage.getItem('theme'); } catch (e) {}
@@ -20,75 +19,101 @@
   </script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <div class="hero-main">
-        <h1>pytxt<span class="cursor" aria-hidden="true"></span></h1>
-        <p class="lede">I make small tools for the web, and I'm learning to make them well. Plain HTML, CSS, and JavaScript — no build step, nothing to maintain but the thing itself.</p>
-        <div class="hero-links">
-          <a class="gh-link" href="https://github.com/pytxt">github.com/pytxt</a>
-          <button id="theme-toggle" type="button" aria-label="Switch to dark mode">Dark mode</button>
-        </div>
+  <div class="editor">
+    <div class="titlebar">
+      <div class="window-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
       </div>
-      <aside class="hero-side" aria-label="Currently">
-        <p class="side-label">Currently</p>
-        <p>Learning front-end development with <a href="https://www.theodinproject.com/">The Odin Project</a>.</p>
-        <p>Building small command-line tools when a browser tab won't do.</p>
-        <p class="side-label side-gap">Elsewhere</p>
-        <p><a href="https://github.com/pytxt">GitHub</a><br><a href="https://pytxt.github.io">pytxt.github.io</a></p>
-      </aside>
-    </header>
+      <div class="tab" aria-label="Current file">
+        <span class="tab-icon" aria-hidden="true">◇</span>
+        <span class="tab-name">pytxt.txt</span>
+      </div>
+      <div class="titlebar-spacer"></div>
+      <button id="theme-toggle" type="button" aria-label="Switch to dark mode">dark</button>
+    </div>
 
-    <main>
-      <section aria-labelledby="about-heading">
-        <h2 id="about-heading">About</h2>
-        <p>I'm learning front-end development through <a href="https://www.theodinproject.com/">The Odin Project</a>, working through the fundamentals properly: semantic HTML, CSS that holds up at any width, and JavaScript I can explain line by line.</p>
-        <p>Most of what I build starts as an itch — a timer I wanted, a download I kept doing by hand — and ends as a small script I keep. If you'd like to build something together, my GitHub is the fastest way to reach me.</p>
-      </section>
+    <div class="editor-body">
+      <div class="gutter" aria-hidden="true">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+      </div>
 
-      <section aria-labelledby="work-heading">
-        <h2 id="work-heading">Work</h2>
-        <p class="section-note">Things I've made, in the order I finished them.</p>
+      <div class="content">
+        <header class="hero">
+          <p class="comment">// portfolio</p>
+          <h1>pytxt<span class="cursor" aria-hidden="true"></span></h1>
+          <p class="lede">Front-end developer in the making, building small tools for the web.</p>
+          <p class="hero-meta">
+            <span class="kw">const</span> <span class="prop">github</span> = <a class="str" href="https://github.com/pytxt">"github.com/pytxt"</a>;
+          </p>
+        </header>
 
-        <article class="work-item">
-          <h3><a href="https://github.com/pytxt/focus-timer">focus-timer</a></h3>
-          <p>A focus timer that runs in the terminal. Built with JavaScript to scratch a real itch: I wanted pomodoros without opening a browser tab.</p>
-          <p class="meta">JavaScript · command line</p>
-        </article>
+        <main>
+          <section aria-labelledby="about-heading">
+            <h2 id="about-heading"><span class="comment">// about</span></h2>
+            <p>I'm learning front-end development through <a href="https://www.theodinproject.com/">The Odin Project</a>, focused on solid fundamentals: HTML, CSS, and JavaScript.</p>
+            <p>I like building small, useful things — usually a script that solves a problem I actually have. Open to collaborating on projects and opportunities.</p>
+          </section>
 
-        <article class="work-item">
-          <h3><a href="https://github.com/pytxt/vimeo-dl">vimeo-dl</a></h3>
-          <p>A small helper for downloading Vimeo videos from the command line.</p>
-          <p class="meta">command line</p>
-        </article>
+          <section aria-labelledby="work-heading">
+            <h2 id="work-heading"><span class="comment">// work</span></h2>
+            <ul class="work-list">
+              <li class="work-item">
+                <div class="work-line">
+                  <span class="line-num" aria-hidden="true">01</span>
+                  <a class="work-name" href="https://github.com/pytxt/focus-timer">focus-timer</a>
+                  <span class="work-meta">JavaScript · CLI</span>
+                </div>
+                <p class="work-desc">A small command-line focus timer.</p>
+              </li>
+              <li class="work-item">
+                <div class="work-line">
+                  <span class="line-num" aria-hidden="true">02</span>
+                  <a class="work-name" href="https://github.com/pytxt/vimeo-dl">vimeo-dl</a>
+                  <span class="work-meta">CLI</span>
+                </div>
+                <p class="work-desc">A small Vimeo download helper.</p>
+              </li>
+              <li class="work-item">
+                <div class="work-line">
+                  <span class="line-num" aria-hidden="true">03</span>
+                  <a class="work-name" href="https://github.com/pytxt/html-css-practice">html-css-practice</a>
+                  <span class="work-meta">HTML · CSS</span>
+                </div>
+                <p class="work-desc">Layouts and exercises from The Odin Project.</p>
+              </li>
+              <li class="work-item">
+                <div class="work-line">
+                  <span class="line-num" aria-hidden="true">04</span>
+                  <a class="work-name" href="https://github.com/pytxt/pytxt.github.io">pytxt.github.io</a>
+                  <span class="work-meta">HTML · CSS</span>
+                </div>
+                <p class="work-desc">This page. One file, one stylesheet, no framework.</p>
+              </li>
+            </ul>
+          </section>
+        </main>
 
-        <article class="work-item">
-          <h3><a href="https://github.com/pytxt/html-css-practice">html-css-practice</a></h3>
-          <p>Exercises in HTML and CSS from The Odin Project — layouts, forms, and the unglamorous work of making pages behave.</p>
-          <p class="meta">HTML · CSS</p>
-        </article>
+        <footer>
+          <p><span class="comment">// </span><span id="year"></span> pytxt · <a href="https://github.com/pytxt">github.com/pytxt</a></p>
+        </footer>
+      </div>
+    </div>
 
-        <article class="work-item">
-          <h3><a href="https://github.com/pytxt/pytxt.github.io">pytxt.github.io</a></h3>
-          <p>This page. One HTML file, one stylesheet, no framework.</p>
-          <p class="meta">HTML · CSS</p>
-        </article>
-      </section>
-    </main>
-
-    <footer>
-      <p>pytxt · <span id="year"></span> · <a href="https://github.com/pytxt">github.com/pytxt</a></p>
-    </footer>
+    <div class="statusbar" aria-label="Status">
+      <span class="status-left">main</span>
+      <span class="status-right">UTF-8 &nbsp; LF &nbsp; HTML</span>
+    </div>
   </div>
+
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-
     var toggle = document.getElementById('theme-toggle');
     function syncToggle() {
       var isDark = document.documentElement.dataset.theme === 'dark';
-      toggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+      toggle.textContent = isDark ? 'light' : 'dark';
       toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
       toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
     }
     syncToggle();
     toggle.addEventListener('click', function () {
@@ -97,7 +122,6 @@
       try { localStorage.setItem('theme', next); } catch (e) {}
       syncToggle();
     });
-    // Follow the OS setting until the visitor picks a theme themselves.
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
       var saved = null;
       try { saved = localStorage.getItem('theme'); } catch (err) {}
