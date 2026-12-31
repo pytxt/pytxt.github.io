@@ -9,15 +9,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Set theme before first paint to avoid a flash of the wrong scheme.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
       <h1>pytxt<span class="cursor" aria-hidden="true"></span></h1>
       <p class="lede">I make small tools for the web, and I'm learning to make them well. Plain HTML, CSS, and JavaScript — no build step, nothing to maintain but the thing itself.</p>
-      <p class="hero-links">
+      <div class="hero-links">
         <a href="https://github.com/pytxt">github.com/pytxt</a>
-      </p>
+        <button id="theme-toggle" type="button" aria-label="Switch to dark mode">Dark mode</button>
+      </div>
     </header>
 
     <main>
@@ -61,6 +71,32 @@
       <p>pytxt · <span id="year"></span> · <a href="https://github.com/pytxt">github.com/pytxt</a></p>
     </footer>
   </div>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    var toggle = document.getElementById('theme-toggle');
+    function syncToggle() {
+      var isDark = document.documentElement.dataset.theme === 'dark';
+      toggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+      toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      toggle.setAttribute('aria-pressed', String(isDark));
+    }
+    syncToggle();
+    toggle.addEventListener('click', function () {
+      var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      syncToggle();
+    });
+    // Follow the OS setting until the visitor picks a theme themselves.
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) {
+        document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
+        syncToggle();
+      }
+    });
+  </script>
 </body>
 </html>
